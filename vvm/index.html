@@ -960,7 +960,7 @@
             <span class="phone-ring"><i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i></span>
             <span>Call</span>
           </a>
-          <a id="websiteTopBtn" href="https://vvmelectricals.com" target="_blank" rel="noopener noreferrer" class="sheen-overlay flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-sky-500/12 hover:bg-sky-500/22 border border-sky-500/30 text-sky-700 dark:text-sky-300 font-semibold text-sm transition">
+          <a id="websiteTopBtn" href="https://vvmuae.shop" target="_blank" rel="noopener noreferrer" class="sheen-overlay flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-sky-500/12 hover:bg-sky-500/22 border border-sky-500/30 text-sky-700 dark:text-sky-300 font-semibold text-sm transition">
             <i data-lucide="globe" class="w-4 h-4"></i>
             <span>Website</span>
           </a>
@@ -1034,7 +1034,7 @@
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>Copy</span>
           </button>
-          <a id="mapsLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Al+Nakheel+Road+Deira+Dubai+UAE" target="_blank" rel="noopener noreferrer" class="btn-brand inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-white text-xs font-bold transition">
+          <a id="mapsLinkBtn" href="https://maps.app.goo.gl/LfdiVUi4bk7VxHSu8" target="_blank" rel="noopener noreferrer" class="btn-brand inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-white text-xs font-bold transition">
             <i data-lucide="navigation" class="arrow-bounce w-3.5 h-3.5"></i>
             <span>Directions</span>
           </a>
@@ -1115,13 +1115,13 @@
       </span>
       <span>WhatsApp</span>
     </a>
-    <a id="liqLocation" href="https://www.google.com/maps/search/?api=1&query=Al+Nakheel+Road+Deira+Dubai+UAE" target="_blank" rel="noopener noreferrer" class="liquid-item" data-idx="2">
+    <a id="liqLocation" href="https://maps.app.goo.gl/LfdiVUi4bk7VxHSu8" target="_blank" rel="noopener noreferrer" class="liquid-item" data-idx="2">
       <span class="w-7 h-7 rounded-full bg-amber-500 flex items-center justify-center shrink-0">
         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
       </span>
       <span>Location</span>
     </a>
-    <a id="liqWebsite" href="https://vvmelectricals.com" target="_blank" rel="noopener noreferrer" class="liquid-item" data-idx="3">
+    <a id="liqWebsite" href="https://vvmuae.shop" target="_blank" rel="noopener noreferrer" class="liquid-item" data-idx="3">
       <span class="w-7 h-7 rounded-full bg-sky-500 flex items-center justify-center shrink-0">
         <i data-lucide="globe" class="w-3.5 h-3.5"></i>
       </span>
@@ -1332,7 +1332,7 @@
       fax: '+971 4 2958336',
       email1: 'Info@vvmelectricals.com',
       email2: 'vvm.electrical@gmail.com',
-      website: 'https://vvmelectricals.com',
+      website: 'https://vvmuae.shop',
       address: 'Al - Nakheel Road. Deira, Dubai - U.A.E',
       avatarData: '',
       coverData: ''
@@ -1344,7 +1344,12 @@
     function loadProfile() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return { ...DEFAULT_PROFILE, ...JSON.parse(raw) };
+        if (raw) {
+          const saved = JSON.parse(raw);
+          // Drop the old website saved on this device so the new one shows
+          if (/vvmelectricals\.com/i.test(saved.website || '')) delete saved.website;
+          return { ...DEFAULT_PROFILE, ...saved };
+        }
       } catch (e) {}
       return { ...DEFAULT_PROFILE };
     }
@@ -1361,7 +1366,7 @@
 
     function normalizeUrl(url) {
       const trimmed = (url || '').trim();
-      if (!trimmed) return 'https://vvmelectricals.com';
+      if (!trimmed) return 'https://vvmuae.shop';
       return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
     }
 
@@ -1410,7 +1415,9 @@
     function renderProfile() {
       const siteUrl = normalizeUrl(profile.website);
       const p1Digits = digitsOnly(profile.phone1);
-      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.address)}`;
+      const mapsUrl = profile.address === DEFAULT_PROFILE.address
+        ? 'https://maps.app.goo.gl/LfdiVUi4bk7VxHSu8'
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.address)}`;
 
       document.getElementById('profileName').textContent = profile.name;
       document.getElementById('profileCompany').textContent = profile.company;
